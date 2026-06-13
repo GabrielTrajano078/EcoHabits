@@ -1,0 +1,137 @@
+<Layouts.app flash={@flash} current_scope={assigns[:current_scope]}>
+  <section class="hero-glow relative overflow-hidden rounded-3xl px-6 py-20 text-white shadow-2xl sm:px-12 sm:py-28">
+    <div class="pointer-events-none absolute -right-16 -top-16 size-64 rounded-full bg-white/5 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-20 -left-10 size-80 rounded-full bg-emerald-300/10 blur-3xl"></div>
+
+    <div class="relative z-10 mx-auto max-w-3xl text-center">
+      <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest backdrop-blur-sm">
+        <span class="relative flex size-2">
+          <span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-300 opacity-75"></span>
+          <span class="relative inline-flex size-2 rounded-full bg-emerald-300"></span>
+        </span>
+        Programacao Funcional · Phoenix LiveView
+      </div>
+
+      <h1 class="text-4xl font-extrabold tracking-tight sm:text-6xl">
+        Transforme seus<br />
+        <span class="bg-gradient-to-r from-emerald-200 to-teal-100 bg-clip-text text-transparent">
+          habitos sustentaveis
+        </span>
+        <br />em pontos
+      </h1>
+
+      <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+        Registre praticas ecologicas no dia a dia, acumule pontos e acompanhe o engajamento
+        da comunidade em tempo real.
+      </p>
+
+      <div class="mt-10 flex flex-wrap justify-center gap-4">
+        <%= if assigns[:current_scope] && @current_scope.user do %>
+          <.link
+            navigate={~p"/dashboard"}
+            class="btn btn-lg rounded-full border-0 bg-white px-8 text-primary shadow-xl hover:bg-white/90"
+          >
+            <.icon name="hero-chart-bar-square" class="size-5" />
+            Meu Dashboard
+          </.link>
+          <.link
+            navigate={~p"/community"}
+            class="btn btn-lg btn-outline rounded-full border-white/40 px-8 text-white hover:border-white hover:bg-white/10"
+          >
+            <.icon name="hero-users" class="size-5" />
+            Ver Comunidade
+          </.link>
+        <% else %>
+          <.link
+            navigate={~p"/users/register"}
+            class="btn btn-lg rounded-full border-0 bg-white px-8 text-primary shadow-xl hover:bg-white/90"
+          >
+            Comecar agora
+            <.icon name="hero-arrow-right" class="size-5" />
+          </.link>
+          <.link
+            navigate={~p"/users/log-in"}
+            class="btn btn-lg btn-outline rounded-full border-white/40 px-8 text-white hover:border-white hover:bg-white/10"
+          >
+            Ja tenho conta
+          </.link>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-10 grid grid-cols-3 gap-4 sm:gap-6">
+    <div class="eco-card p-4 text-center sm:p-6">
+      <p class="text-2xl font-extrabold text-primary sm:text-3xl">5</p>
+      <p class="mt-1 text-xs font-medium text-base-content/60 sm:text-sm">Categorias</p>
+    </div>
+    <div class="eco-card p-4 text-center sm:p-6">
+      <p class="text-2xl font-extrabold text-primary sm:text-3xl">24/7</p>
+      <p class="mt-1 text-xs font-medium text-base-content/60 sm:text-sm">Feed ao vivo</p>
+    </div>
+    <div class="eco-card p-4 text-center sm:p-6">
+      <p class="text-2xl font-extrabold text-primary sm:text-3xl">100%</p>
+      <p class="mt-1 text-xs font-medium text-base-content/60 sm:text-sm">Colaborativo</p>
+    </div>
+  </section>
+
+  <section class="mt-12">
+    <div class="mb-8 text-center">
+      <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Como funciona</h2>
+      <p class="mt-2 text-base-content/60">Tres passos para comecar sua jornada sustentavel</p>
+    </div>
+
+    <div class="grid gap-6 sm:grid-cols-3">
+      <div class="eco-card group p-6 sm:p-8">
+        <div class="mb-4 flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-content">
+          <.icon name="hero-leaf" class="size-6" />
+        </div>
+        <div class="mb-2 flex items-center gap-2">
+          <span class="flex size-6 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">1</span>
+          <h3 class="font-bold">Cadastre habitos</h3>
+        </div>
+        <p class="text-sm leading-relaxed text-base-content/70">
+          Crie habitos de alimentacao, transporte, energia, agua e residuos com pontuacao personalizada.
+        </p>
+      </div>
+
+      <div class="eco-card group p-6 sm:p-8">
+        <div class="mb-4 flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-content">
+          <.icon name="hero-check-badge" class="size-6" />
+        </div>
+        <div class="mb-2 flex items-center gap-2">
+          <span class="flex size-6 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">2</span>
+          <h3 class="font-bold">Faca check-in</h3>
+        </div>
+        <p class="text-sm leading-relaxed text-base-content/70">
+          Registre diariamente as praticas realizadas e acumule pontos na sua pontuacao semanal.
+        </p>
+      </div>
+
+      <div class="eco-card group p-6 sm:p-8">
+        <div class="mb-4 flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-content">
+          <.icon name="hero-users" class="size-6" />
+        </div>
+        <div class="mb-2 flex items-center gap-2">
+          <span class="flex size-6 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">3</span>
+          <h3 class="font-bold">Inspire a comunidade</h3>
+        </div>
+        <p class="text-sm leading-relaxed text-base-content/70">
+          Seus check-ins aparecem no feed comunitario em tempo real via Phoenix PubSub.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <%= if !assigns[:current_scope] || !@current_scope.user do %>
+    <section class="eco-card mt-12 flex flex-col items-center gap-4 p-8 text-center sm:flex-row sm:justify-between sm:text-left">
+      <div>
+        <h3 class="text-xl font-bold">Pronto para comecar?</h3>
+        <p class="mt-1 text-base-content/60">Junte-se a comunidade e faca a diferenca hoje.</p>
+      </div>
+      <.link navigate={~p"/users/register"} class="btn btn-primary rounded-full px-8 shadow-md">
+        Criar conta gratis
+      </.link>
+    </section>
+  <% end %>
+</Layouts.app>
